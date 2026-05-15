@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'admin/style.css' %}">
+{% endblock %}
+
+{% block branding %}
+
+<div class="navbar">
+
+    <!-- LEFT -->
+
+    <div class="logo">
+        🍽 MenuTracker
+    </div>
+
+    <!-- CENTER -->
+
+    <div class="nav-links">
+
+        <a href="/admin/">
+            Dashboard
+        </a>
+
+        <a href="/admin/menu/menuitem/">
+            Menu
+        </a>
+
+        <a href="/admin/menu/order/">
+            Orders
+        </a>
+
+        <a href="/admin/menu/category/">
+            Categories
+        </a>
+
+    </div>
+
+    <!-- RIGHT -->
+
+
+</div>
+
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

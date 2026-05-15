@@ -1,0 +1,276 @@
+<!-- templates/admin/index.html -->
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- TITLE -->
+
+    <div class="dashboard-header">
+        <h1>Restaurant Dashboard</h1>
+        <p>Manage menus and customer orders</p>
+    </div>
+
+    <!-- STATS CARDS -->
+
+    <div class="stats-grid">
+
+        <!-- TOTAL ORDERS -->
+
+        <div class="stat-card blue-card">
+
+            <div class="stat-left">
+
+                <div class="icon-box blue-icon">
+                    📦
+                </div>
+
+                <div>
+                    <h3>Total Orders</h3>
+                    <h1>{{ total_orders }}</h1>
+                    <p>All time orders</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AVAILABLE ITEMS -->
+
+        <div class="stat-card green-card">
+
+            <div class="stat-left">
+
+                <div class="icon-box green-icon">
+                    🍔
+                </div>
+
+                <div>
+                    <h3>Available Items</h3>
+                    <h1>{{ available_items }}</h1>
+                    <p>Currently available</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PENDING ORDERS -->
+
+        <div class="stat-card orange-card">
+
+            <div class="stat-left">
+
+                <div class="icon-box orange-icon">
+                    ⏳
+                </div>
+
+                <div>
+                    <h3>Pending Orders</h3>
+                    <h1>{{ pending_orders }}</h1>
+                    <p>Awaiting fulfillment</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MENU ITEMS -->
+
+    <div class="table-container">
+
+        <div class="table-top">
+
+            <h2>Menu Items</h2>
+
+            <a href="/admin/menu/menuitem/" class="view-btn">
+                View All
+            </a>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in menu_items %}
+
+                <tr>
+
+                    <td>{{ item.name }}</td>
+
+                    <td>{{ item.category }}</td>
+
+                    <td>₹{{ item.price }}</td>
+
+                    <td>
+
+                        {% if item.available %}
+
+                        <span class="status available">
+                            Available
+                        </span>
+
+                        {% else %}
+
+                        <span class="status unavailable">
+                            Unavailable
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- RECENT ORDERS -->
+
+    <div class="table-container">
+
+        <div class="table-top">
+
+            <h2>Recent Orders</h2>
+
+            <a href="/admin/menu/order/" class="view-btn">
+                View All
+            </a>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Order ID</th>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for order in recent_orders %}
+
+                <tr>
+
+                    <td>#{{ order.id }}</td>
+
+                    <td>{{ order.item.name }}</td>
+
+                    <td>{{ order.quantity }}</td>
+
+                    <td>
+
+                        {% if order.status == 'pending' %}
+
+                        <span class="status pending">
+                            Pending
+                        </span>
+
+                        {% else %}
+
+                        <span class="status completed">
+                            Completed
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ order.created_at }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="empty-text">
+                        No orders yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ACTION CARDS -->
+
+    <div class="action-grid">
+
+        <a href="/admin/menu/category/add/" class="action-card">
+            <div class="action-icon purple">
+                ➕
+            </div>
+
+            <div>
+                <h3>Add Category</h3>
+                <p>Create food categories</p>
+            </div>
+        </a>
+
+
+        <a href="/admin/menu/menuitem/add/" class="action-card">
+            <div class="action-icon green">
+                🍔
+            </div>
+
+            <div>
+                <h3>Add Menu Item</h3>
+                <p>Add new food items</p>
+            </div>
+        </a>
+
+
+        <a href="/admin/menu/order/" class="action-card">
+            <div class="action-icon orange">
+                📦
+            </div>
+
+            <div>
+                <h3>Manage Orders</h3>
+                <p>Track customer orders</p>
+            </div>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
